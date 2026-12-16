@@ -13,6 +13,18 @@ The label survives. The value does not.
 
 People paste customer names, ID numbers, API keys and medical records into AI chatbots every day. Once that data lands in a provider's logs, it is out of the organisation's control. PromptArmor removes the sensitive values *before* the prompt leaves the user's machine.
 
+## Screenshots
+
+### Mask a prompt in three steps
+Paste a prompt, get a masked version with labelled placeholders (`<NAME_1>`, `<EMAIL_1>`, `<CREDIT_CARD_1>`…), then choose Claude, Grok or OpenAI GPT. The original prompt is never stored. *(All sample data shown is fictional.)*
+
+![Masking flow](Images/EmptyDash.heic)
+
+### Audit dashboard
+Counts of masked items by category, detected categories and recent activity. Only entity counts are logged, never the prompt itself.
+
+![Dashboard](Images/ActualWorking.heic)
+
 ## Two deliberate design choices
 
 - **No LLM API keys on the server.** PromptArmor never calls Claude, GPT or Grok. It returns the masked text plus a redirect URL; the frontend copies the text and opens the provider in a new tab. There is no key to leak, no billing to abuse, and no second copy of the prompt in transit.
