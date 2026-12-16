@@ -1,0 +1,13 @@
+/* stop double-click from highlighting UI chrome */
+.prompt-workspace {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* but keep the prompt text selectable */
+.prompt-workspace textarea,
+.prompt-workspace .pp-output,
+.prompt-workspace input {
+  -webkit-user-select: text;
+  user-select: text;
+}

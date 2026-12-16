@@ -1,0 +1,1 @@
+SELECT * FROM learned_candidates;

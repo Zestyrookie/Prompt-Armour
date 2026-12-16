@@ -1,0 +1,123 @@
+.ra-card {
+  background: linear-gradient(180deg, #14142e 0%, #101026 100%);
+  border: 1px solid rgba(139, 122, 255, 0.14);
+  border-radius: 16px;
+  padding: 20px 18px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.ra-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ra-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: #e8e6ff;
+  letter-spacing: 0.3px;
+}
+
+.ra-viewall {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #8f7cff;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.ra-viewall:hover {
+  color: #b09cff;
+  background: rgba(139, 122, 255, 0.1);
+}
+
+.ra-list {
+  list-style: none;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ra-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 10px;
+  border-bottom: 1px solid rgba(139, 122, 255, 0.09);
+  border-radius: 10px;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.ra-row:last-child {
+  border-bottom: none;
+}
+
+.ra-row:hover {
+  background: rgba(139, 122, 255, 0.07);
+  transform: translateX(2px);
+}
+
+.ra-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: #8f9bd6;
+  background: rgba(139, 122, 255, 0.09);
+  border: 1px solid rgba(139, 122, 255, 0.18);
+  transition: color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ra-row:hover .ra-icon {
+  color: #b09cff;
+  box-shadow: 0 0 12px rgba(139, 122, 255, 0.35);
+}
+
+.ra-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ra-name {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #e2e0f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ra-time {
+  font-size: 12.5px;
+  color: #8a88a8;
+}
+
+.ra-masked {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2fe08a;
+  white-space: nowrap;
+}
+
+.ra-empty {
+  margin: 6px 0 0;
+  text-align: center;
+  font-size: 13.5px;
+  color: #8a88a8;
+}

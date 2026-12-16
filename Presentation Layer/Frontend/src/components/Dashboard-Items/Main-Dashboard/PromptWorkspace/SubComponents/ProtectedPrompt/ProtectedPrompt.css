@@ -1,0 +1,199 @@
+.pp {
+  --pp-panel:  rgba(15, 21, 40, 0.6);
+  --pp-inset:  #0a0f1f;
+  --pp-line:   rgba(120, 140, 220, 0.16);
+  --pp-text:   #e6ebff;
+  --pp-muted:  #8e9ac4;
+  --pp-violet: #8b5cf6;
+  --pp-green:  #34d399;
+  --pp-cyan:   #7dd3fc;
+  --pp-mono:   ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  width: 100%;
+  padding: 22px 0;
+  border-top: 1px solid var(--pp-line);
+  color: var(--pp-text);
+  box-sizing: border-box;
+}
+
+/* ---------- header ---------- */
+.pp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pp-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.pp-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.55);
+  background: rgba(139, 92, 246, 0.14);
+}
+
+.pp-safe {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pp-green);
+}
+
+.pp-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--pp-line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--pp-text);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+.pp-copy:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(139, 92, 246, 0.5);
+}
+.pp-copy:disabled { opacity: .45; cursor: not-allowed; }
+.pp-copy-icon { font-size: 13px; }
+
+/* ---------- body ---------- */
+.pp-body {
+  border: 1px solid var(--pp-line);
+  border-radius: 12px;
+  background: var(--pp-inset);
+  overflow: hidden;
+}
+
+.pp-output {
+  margin: 0;
+  padding: 18px;
+  min-height: 190px;
+  max-height: 420px;
+  overflow-y: auto;
+  font-family: var(--pp-mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--pp-text);
+}
+
+.pp-token {
+  color: var(--pp-cyan);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-weight: 500;
+}
+
+.pp-empty {
+  margin: 0;
+  padding: 18px;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #55618c;
+}
+.pp-empty strong { color: var(--pp-muted); font-weight: 600; }
+
+.pp-error {
+  margin: 0;
+  padding: 18px;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #fca5a5;
+}
+
+/* ---------- loading skeleton ---------- */
+.pp-skeleton {
+  padding: 20px 18px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.pp-skeleton span {
+  height: 11px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(139, 92, 246, 0.09) 25%,
+    rgba(139, 92, 246, 0.22) 50%,
+    rgba(139, 92, 246, 0.09) 75%
+  );
+  background-size: 200% 100%;
+  animation: pp-shimmer 1.3s ease-in-out infinite;
+}
+.pp-skeleton span:nth-child(1) { width: 62%; }
+.pp-skeleton span:nth-child(2) { width: 88%; }
+.pp-skeleton span:nth-child(3) { width: 74%; }
+.pp-skeleton span:nth-child(4) { width: 91%; }
+.pp-skeleton span:nth-child(5) { width: 46%; }
+
+@keyframes pp-shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ---------- footer ---------- */
+.pp-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 18px;
+  border-top: 1px solid var(--pp-line);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.pp-badge {
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 10px;
+  padding-top: 1px;
+  color: #55618c;
+  border: 1px solid rgba(120, 140, 220, 0.3);
+  background: transparent;
+  transition: all .2s ease;
+}
+.pp-badge.is-on {
+  color: #041a12;
+  border-color: var(--pp-green);
+  background: var(--pp-green);
+}
+
+.pp-footer-text { 
+    font-size: 12.5px; 
+    color: var(--pp-muted); 
+    line-height: 17px;
+}
+
+@media (max-width: 640px) {
+  .pp { padding: 16px; }
+  .pp-output, .pp-empty, .pp-error, .pp-skeleton { min-height: 150px; }
+}

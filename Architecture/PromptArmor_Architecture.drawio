@@ -1,0 +1,624 @@
+<mxfile host="Electron" agent="PromptArmor" pages="5">
+  <diagram id="promptarmor-page-1" name="1 · End-to-End Flow">
+    <mxGraphModel dx="1068" dy="923" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#233044;" value="PromptArmor — End-to-End Data Flow" vertex="1">
+          <mxGeometry height="34" width="900" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t1s" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#5A6572;" value="&lt;font style=&quot;color: rgb(157, 255, 122);&quot;&gt;Local-only detection · no LLM API keys server-side · prompt text is never persisted&lt;/font&gt;" vertex="1">
+          <mxGeometry height="22" width="1000" x="40" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9AA5B1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#5A6572;" value="① CLIENT" vertex="1">
+          <mxGeometry height="120" width="1440" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9AA5B1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#5A6572;" value="② API BOUNDARY — FastAPI (app/main.py)" vertex="1">
+          <mxGeometry height="170" width="1440" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9AA5B1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#5A6572;" value="③ DETECTION ENGINES" vertex="1">
+          <mxGeometry height="270" width="1440" x="40" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9AA5B1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#5A6572;" value="④ FAIL-CLOSED GATE" vertex="1">
+          <mxGeometry height="120" width="1440" x="40" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9AA5B1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#5A6572;" value="⑤ RESPONSE" vertex="1">
+          <mxGeometry height="130" width="1440" x="40" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="b6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9AA5B1;dashed=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#5A6572;" value="⑥ ASYNC PERSISTENCE  (after the response is sent)" vertex="1">
+          <mxGeometry height="230" width="1440" x="40" y="990" as="geometry" />
+        </mxCell>
+        <mxCell id="fe" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="React + Vite frontend&lt;br&gt;localhost:5173" vertex="1">
+          <mxGeometry height="66" width="250" x="90" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="n_in" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="TWO INPUT KINDS&lt;br&gt;(a) free-text prompt  (b) PDF or image file&lt;br&gt;The user&#39;s original text goes only to this local API." vertex="1">
+          <mxGeometry height="80" width="430" x="400" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n_key" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="NO PROVIDER API KEY EXISTS&lt;br&gt;PromptArmor never calls Claude / GPT / Grok.&lt;br&gt;It returns masked text + a redirect URL." vertex="1">
+          <mxGeometry height="80" width="400" x="880" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="POST /v1/proxy/chat" vertex="1">
+          <mxGeometry height="52" width="250" x="90" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="v1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Guards: provider allow-list ·&lt;br&gt;session_id regex · 100 000 char cap" vertex="1">
+          <mxGeometry height="56" width="250" x="90" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="POST /v1/proxy/sanitize-file" vertex="1">
+          <mxGeometry height="52" width="260" x="390" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="v2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Guards: extension allow-list ·&lt;br&gt;streamed to disk · 15 MB cap" vertex="1">
+          <mxGeometry height="56" width="260" x="390" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="GET /v1/audit-log" vertex="1">
+          <mxGeometry height="52" width="210" x="700" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="GET  /v1/learned-candidates&lt;br&gt;POST /…/{id}/decision" vertex="1">
+          <mxGeometry height="64" width="300" x="960" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="v4" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Review queue + approve / shadow / reject&lt;br&gt;(see Page 3)" vertex="1">
+          <mxGeometry height="56" width="300" x="960" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="redactor.redact()&lt;br&gt;&lt;br&gt;Layer −1  unicode normalise&lt;br&gt;Layer  1  regex + validators&lt;br&gt;Layer  2  Presidio NLP&lt;br&gt;Layer  3 / 3b / 3c  heuristics&lt;br&gt;Layer  4  local LLM&lt;br&gt;→ merge → placeholders → mask&lt;br&gt;&lt;br&gt;detail on Page 2" vertex="1">
+          <mxGeometry height="210" width="250" x="90" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="pdf_processor.py&lt;br&gt;ocr_processor.py&lt;br&gt;&lt;br&gt;extract → detect → map to&lt;br&gt;page / pixel coordinates →&lt;br&gt;redact → re-verify&lt;br&gt;&lt;br&gt;detail on Page 4" vertex="1">
+          <mxGeometry height="210" width="260" x="390" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="Presidio + spaCy  en_core_web_lg&lt;br&gt;(local process)" vertex="1">
+          <mxGeometry height="56" width="230" x="700" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="Ollama · qwen3:8b&lt;br&gt;(localhost:11434)" vertex="1">
+          <mxGeometry height="56" width="230" x="700" y="517" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="Tesseract + qwen3-vl:8b&lt;br&gt;(local)" vertex="1">
+          <mxGeometry height="56" width="230" x="700" y="589" as="geometry" />
+        </mxCell>
+        <mxCell id="n_deg" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="EVERY LAYER IS OPTIONAL&lt;br&gt;If Presidio or Ollama is missing or down the engine&lt;br&gt;degrades to the remaining layers — and SAYS SO via&lt;br&gt;degraded_layers in the response.&lt;br&gt;&lt;br&gt;Silence about a missing layer would be the dangerous&lt;br&gt;failure, so it is never silent." vertex="1">
+          <mxGeometry height="200" width="300" x="970" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;" value="blocked == false&lt;br&gt;AND&lt;br&gt;verified == true ?" vertex="1">
+          <mxGeometry height="96" width="220" x="130" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="n_v5" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="LAYER 5 · VERIFICATION (fail-closed)&lt;br&gt;The masked output is re-scanned. If any detector still&lt;br&gt;fires, or any mapped value survives verbatim, the&lt;br&gt;prompt is refused rather than returned." vertex="1">
+          <mxGeometry height="90" width="430" x="400" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="200 OK&lt;br&gt;masked_prompt · entities_found · sources&lt;br&gt;degraded_layers · redirect_url · session_id" vertex="1">
+          <mxGeometry height="78" width="400" x="90" y="866" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="422 Unprocessable Entity&lt;br&gt;Refused — no masked text is returned." vertex="1">
+          <mxGeometry height="78" width="290" x="540" y="866" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="Frontend copies masked_prompt to the clipboard&lt;br&gt;and opens redirect_url (claude.ai / chatgpt.com /&lt;br&gt;grok.com) in a new tab. The user pastes it manually." vertex="1">
+          <mxGeometry height="78" width="390" x="880" y="866" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="BackgroundTasks" vertex="1">
+          <mxGeometry height="56" width="200" x="90" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="log_redaction()" vertex="1">
+          <mxGeometry height="44" width="210" x="340" y="1015" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="learn_from()" vertex="1">
+          <mxGeometry height="44" width="210" x="340" y="1078" as="geometry" />
+        </mxCell>
+        <mxCell id="db1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=13;fontSize=12;" value="sanitization_logs" vertex="1">
+          <mxGeometry height="62" width="180" x="610" y="1005" as="geometry" />
+        </mxCell>
+        <mxCell id="db2" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=13;fontSize=12;" value="masking_entries" vertex="1">
+          <mxGeometry height="62" width="180" x="610" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="db3" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=13;fontSize=12;" value="learned_candidates" vertex="1">
+          <mxGeometry height="62" width="190" x="850" y="1042" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ret" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="RETENTION&lt;br&gt;Neither the raw nor the masked prompt is ever written&lt;br&gt;to disk. sanitization_logs / masking_entries hold&lt;br&gt;entity-type COUNTS only.&lt;br&gt;&lt;br&gt;learned_candidates holds (anchor, shape) skeletons —&lt;br&gt;the value is destroyed before the row is built." vertex="1">
+          <mxGeometry height="190" width="380" x="1080" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_1" edge="1" parent="1" source="fe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="a1" value="text prompt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_2" edge="1" parent="1" source="fe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="a2" value="file upload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_3" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="v1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_4" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="v2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_5" edge="1" parent="1" source="v1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d1" value="run_in_threadpool">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_6" edge="1" parent="1" source="v2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="d2" value="run_in_threadpool">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_7" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_8" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="e2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_9" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.85;entryX=0;entryY=0.5;" target="e3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_10" edge="1" parent="1" source="d1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="g1" value="result dict">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_11" edge="1" parent="1" source="g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="r1" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_12" edge="1" parent="1" source="g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="r2" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_13" edge="1" parent="1" source="d2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="r3" value="sanitized file (same format)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_14" edge="1" parent="1" source="r1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="r3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_15" edge="1" parent="1" source="r1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="p0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_16" edge="1" parent="1" source="r2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0;exitY=1;entryX=0.5;entryY=0;" target="p0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_17" edge="1" parent="1" source="p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="p1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_18" edge="1" parent="1" source="p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" target="p2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_19" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="db1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_20" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" target="db2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_21" edge="1" parent="1" source="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="db3" value="skeletons only">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_22" edge="1" parent="1" source="a3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;dashed=1;strokeColor=#9673a6;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="db1" value="read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1End_23" edge="1" parent="1" source="a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;dashed=1;strokeColor=#9673a6;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="db3" value="read / update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="promptarmor-page-2" name="2 · Text Detection Pipeline">
+    <mxGraphModel dx="555" dy="480" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1860" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#233044;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;Detection Pipeline — app/redactor.py&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="900" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t2s" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#5A6572;" value="Ordered layers. Detection runs on a normalised COPY; the original bytes are what get spliced." vertex="1">
+          <mxGeometry height="22" width="1000" x="40" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="l_in" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="INPUT · raw prompt string" vertex="1">
+          <mxGeometry height="96" width="440" x="300" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="n_in2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Type-checked. Over max_input_chars the request is REFUSED,&lt;br&gt;not truncated — truncation would silently drop the tail and&lt;br&gt;give the caller false confidence." vertex="1">
+          <mxGeometry height="78" width="470" x="800" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer −1 · UNICODE NORMALISATION&lt;br&gt;strip zero-width + Cf · fold homoglyphs · NFKC&lt;br&gt;build offset index map" vertex="1">
+          <mxGeometry height="96" width="440" x="300" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="n_m1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="One U+200B inside &quot;pass\u200bword&quot; used to defeat every layer&lt;br&gt;at once. Normalisation is for SEEING; the index map returns each&lt;br&gt;span to the original string before anything is edited." vertex="1">
+          <mxGeometry height="78" width="470" x="800" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_1" edge="1" parent="1" source="l_in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_m1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 0 · PROTECT EXISTING PLACEHOLDERS&lt;br&gt;PLACEHOLDER_RE spans are excluded" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="n_0" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Idempotency: re-running redact() must not re-mask &amp;lt;NAME_1&amp;gt;.&lt;br&gt;The regex is anchored to tags we actually emit — a permissive&lt;br&gt;shape let a caller neutralise detection by wrapping a secret in&lt;br&gt;angle brackets." vertex="1">
+          <mxGeometry height="92" width="470" x="800" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_2" edge="1" parent="1" source="l_m1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_0" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 1 · DETERMINISTIC PATTERN REGISTRY&lt;br&gt;~70 PatternSpec · regex + validator + locale&lt;br&gt;label-anchored: only the (?P&amp;lt;val&amp;gt;…) group is masked" vertex="1">
+          <mxGeometry height="96" width="440" x="300" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="n_1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="A regex says &quot;looks like X&quot;; a validator says &quot;IS X&quot;.&lt;br&gt;Luhn (card) · Verhoeff (Aadhaar) · mod-97 (IBAN) ·&lt;br&gt;mod-36 (GSTIN) · SSN rules · IMEI.&lt;br&gt;Validators are what keep false positives out." vertex="1">
+          <mxGeometry height="92" width="470" x="800" y="466" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_3" edge="1" parent="1" source="l_0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 2 · PRESIDIO NLP RECOGNIZERS&lt;br&gt;unlabelled names / locations in free prose" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="n_2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Filtered before use: PRESIDIO_STOPLIST drops product names;&lt;br&gt;EMAIL spans rejected unless our stricter shape covers the WHOLE&lt;br&gt;span; DATE_TIME keeps calendar dates, drops &quot;tomorrow&quot;." vertex="1">
+          <mxGeometry height="78" width="470" x="800" y="596" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_4" edge="1" parent="1" source="l_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 3 · HEURISTICS&lt;br&gt;assignment (key = value) · Shannon entropy ≥ 3.6" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="n_3" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Guarded hard: URL spans skipped; hex blobs of length&lt;br&gt;7/8/9/10/40/64 skipped (commit hashes, digests); ≥ 2 character&lt;br&gt;classes required." vertex="1">
+          <mxGeometry height="78" width="470" x="800" y="706" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_5" edge="1" parent="1" source="l_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_3b" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 3b · CREDENTIAL CONTEXT WINDOW&lt;br&gt;keyword opens a 150-char same-line window" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="n_3b" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="&quot;my password still shows as reset — it was Winter@2024! before&quot;.&lt;br&gt;The value sits 30 chars from its label. Entropy cannot help:&lt;br&gt;Winter@2024! scores 3.42 because a dictionary word plus a suffix&lt;br&gt;is low-entropy BY DESIGN — which is what human passwords are." vertex="1">
+          <mxGeometry height="92" width="470" x="800" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_6" edge="1" parent="1" source="l_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_3b" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_3c" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 3c · ENCODED CONTENT&lt;br&gt;base64 decode → re-scan → mask the WHOLE blob" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="n_3c" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Partial masking of an encoded string would corrupt it anyway,&lt;br&gt;so the entire blob goes." vertex="1">
+          <mxGeometry height="62" width="470" x="800" y="926" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_7" edge="1" parent="1" source="l_3b" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_3c" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 4 · LOCAL LLM (Ollama qwen3:8b)&lt;br&gt;proposes spans only — never rewrites the prompt" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="n_4" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="TRUST BOUNDARY. Model output is untrusted DATA:&lt;br&gt;• randomised fence &amp;lt;&amp;lt;&amp;lt;{hex}&amp;gt;&amp;gt;&amp;gt; so the user cannot close the block&lt;br&gt;• every proposed span must occur verbatim in the text&lt;br&gt;• max_fuzzy_span_chars = 120&lt;br&gt;• circuit breaker: 60 s pause after a failure" vertex="1">
+          <mxGeometry height="106" width="470" x="800" y="1036" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_8" edge="1" parent="1" source="l_3c" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_map" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="MAP OFFSETS BACK TO THE ORIGINAL STRING" vertex="1">
+          <mxGeometry height="60" width="440" x="300" y="1150" as="geometry" />
+        </mxCell>
+        <mxCell id="n_map" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Everything above ran on the normalised probe. From here on,&lt;br&gt;all offsets refer to the bytes the user actually sent." vertex="1">
+          <mxGeometry height="62" width="470" x="800" y="1146" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_9" edge="1" parent="1" source="l_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_map" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_mg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="merge_findings()&lt;br&gt;cluster overlaps → mask the UNION → label by priority" vertex="1">
+          <mxGeometry height="82" width="440" x="300" y="1244" as="geometry" />
+        </mxCell>
+        <mxCell id="n_mg" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Union, never intersection — fail-closed.&lt;br&gt;Label comes from the most SENSITIVE entity, not the longest span:&lt;br&gt;labelling by length filed a credit card under &amp;lt;ADDRESS&amp;gt;.&lt;br&gt;Low-confidence heuristic + learned specs are demoted so they can&lt;br&gt;never out-label a checksum-validated detection." vertex="1">
+          <mxGeometry height="106" width="470" x="800" y="1240" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_10" edge="1" parent="1" source="l_map" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_mg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_ph" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="ASSIGN PLACEHOLDERS&lt;br&gt;session-stable, numbered · reserved tokens skipped" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ph" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="A RedactionSession keeps &quot;Rohit Sharma&quot; as &amp;lt;NAME_1&amp;gt; across turns,&lt;br&gt;preserving coreference downstream. Tokens the user already typed&lt;br&gt;are reserved so restore() cannot be tricked into echoing a secret." vertex="1">
+          <mxGeometry height="78" width="470" x="800" y="1356" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_11" edge="1" parent="1" source="l_mg" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_ph" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_ap" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="SPLICE — walk spans backwards" vertex="1">
+          <mxGeometry height="56" width="440" x="300" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="n_ap" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Backwards so earlier offsets stay valid as the string changes length." vertex="1">
+          <mxGeometry height="50" width="470" x="800" y="1466" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_12" edge="1" parent="1" source="l_ph" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_ap" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="Layer 5 · VERIFICATION (FAIL-CLOSED)&lt;br&gt;re-scan the masked output" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="1560" as="geometry" />
+        </mxCell>
+        <mxCell id="n_5" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="If any mapped value survives, or any detector fires on something&lt;br&gt;that is not a placeholder → verified = false.&lt;br&gt;The caller MUST refuse to forward the prompt." vertex="1">
+          <mxGeometry height="78" width="470" x="800" y="1556" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_13" edge="1" parent="1" source="l_ap" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_out" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;align=left;spacingLeft=12;verticalAlign=middle;" value="OUTPUT · masked_text · entities_found · findings[]&lt;br&gt;mapping (on-prem) · layers · degraded_layers · verified" vertex="1">
+          <mxGeometry height="76" width="440" x="300" y="1670" as="geometry" />
+        </mxCell>
+        <mxCell id="n_out" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="mapping is a SecretMapping — a dict that refuses to render itself&lt;br&gt;in logs or tracebacks: &amp;lt;SecretMapping 3 entries redacted&amp;gt;." vertex="1">
+          <mxGeometry height="62" width="470" x="800" y="1666" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2Tex_14" edge="1" parent="1" source="l_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="l_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="side" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="SOURCE TAGS&lt;br&gt;&lt;br&gt;Every finding carries the layer that produced it.&lt;br&gt;merge_findings() joins them with &#39;+&#39;:&lt;br&gt;&lt;br&gt;  regex&lt;br&gt;  presidio&lt;br&gt;  heuristic&lt;br&gt;  encoded&lt;br&gt;  llm&lt;br&gt;  learned      ← added in v2&lt;br&gt;&lt;br&gt;  llm+presidio+regex   all agreed&lt;br&gt;  llm  (alone)         REGEX IS BLIND HERE&lt;br&gt;&lt;br&gt;That last case is the entire input to the&lt;br&gt;v2 learning loop — see Page 3." vertex="1">
+          <mxGeometry height="360" width="230" x="40" y="700" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="promptarmor-page-3" name="3 · Learning Loop (v2)">
+    <mxGraphModel dx="1157" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#233044;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;Version 2 — Pattern Learning Loop&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="900" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t3s" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#5A6572;" value="Learns the SHAPE of a field, never the field. No training, no weights, no uploads." vertex="1">
+          <mxGeometry height="22" width="1000" x="40" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="redact() produces findings[]" vertex="1">
+          <mxGeometry height="56" width="260" x="80" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;" value="source == &#39;llm&#39; only ?" vertex="1">
+          <mxGeometry height="84" width="220" x="400" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="s2n" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="The mining signal, free of charge.&lt;br&gt;If regex or presidio already saw the span,&lt;br&gt;no new rule is needed — skip it.&lt;br&gt;A verified == false run is mined too:&lt;br&gt;that is the strongest miss signal there is." vertex="1">
+          <mxGeometry height="92" width="380" x="670" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="s_skip" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="discard" vertex="1">
+          <mxGeometry height="44" width="220" x="400" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;align=left;spacingLeft=12;verticalAlign=middle;strokeWidth=2;" value="skeletonize()   ← app/learning.py&lt;br&gt;&lt;br&gt;shape_of(value)      LIC-4471028 → [A-Z]{3}\-\d{7}&lt;br&gt;anchor_before(text)  → &quot;policy no&quot;&lt;br&gt;&lt;br&gt;★ THE RAW VALUE IS DESTROYED HERE ★&lt;br&gt;It enters this function and never leaves it." vertex="1">
+          <mxGeometry height="150" width="540" x="80" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="s3n" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="ANCHOR GUARDS  (the privacy-critical part)&lt;br&gt;&lt;br&gt;1  same line only — never crosses a newline&lt;br&gt;2  filler stripped from both ends (my / the / is)&lt;br&gt;3  a CAPITALISED label must end in a field word&lt;br&gt;     &quot;Member ID&quot; passes · &quot;Ravi Kumar&quot; does not&lt;br&gt;4  no digits in the anchor&lt;br&gt;5  no overlap with any detected sensitive span&lt;br&gt;&lt;br&gt;Returning None is the common case and the&lt;br&gt;CORRECT outcome." vertex="1">
+          <mxGeometry height="190" width="380" x="670" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=13;fontSize=12;" value="learned_candidates&lt;br&gt;UNIQUE (anchor, shape, entity_type)" vertex="1">
+          <mxGeometry height="70" width="300" x="80" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="dbn" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="UPSERT — repeat sightings increment support,&lt;br&gt;they never create a second row.&lt;br&gt;&lt;br&gt;DB-LEVEL BACKSTOP:&lt;br&gt;CHECK (anchor !~ &#39;[0-9]&#39;)&lt;br&gt;An anchor is label WORDS. A digit would mean a&lt;br&gt;value leaked into it. If anchor_before() ever&lt;br&gt;regresses, Postgres refuses the write." vertex="1">
+          <mxGeometry height="160" width="380" x="440" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;" value="support ≥ threshold ?&lt;br&gt;&lt;br&gt;structured  ≥ 3&lt;br&gt;bare digits ≥ 10" vertex="1">
+          <mxGeometry height="110" width="260" x="100" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="synthesize()&lt;br&gt;anchor + shape → labelled regex" vertex="1">
+          <mxGeometry height="66" width="300" x="80" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="s5n" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="• anchor ALWAYS required — an unanchored shape is a&lt;br&gt;  false-positive machine&lt;br&gt;• RESERVED_ANCHORS: a learned rule may never shadow a&lt;br&gt;  hand-written one (password, card, aadhaar, version…)&lt;br&gt;• learned = True · confidence = 0.70 · NO validator" vertex="1">
+          <mxGeometry height="96" width="380" x="440" y="835" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;" value="must_keep GATE&lt;br&gt;passes ?" vertex="1">
+          <mxGeometry height="100" width="260" x="100" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="s6n" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Every must_keep string in the regression suite is&lt;br&gt;something a previous bug over-masked. A rule that&lt;br&gt;touches any of them is repeating a fixed bug.&lt;br&gt;&lt;br&gt;Auto-reject. No human needed.&lt;br&gt;&lt;br&gt;★ This is what makes the feature defensible ★" vertex="1">
+          <mxGeometry height="120" width="380" x="440" y="955" as="geometry" />
+        </mxCell>
+        <mxCell id="s_rej" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="REJECTED&lt;br&gt;(logged with the reason)" vertex="1">
+          <mxGeometry height="60" width="260" x="100" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="REVIEW QUEUE  ·  status = PENDING&lt;br&gt;GET /v1/learned-candidates" vertex="1">
+          <mxGeometry height="66" width="330" x="900" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="HUMAN DECISION&lt;br&gt;POST /…/{id}/decision" vertex="1">
+          <mxGeometry height="66" width="330" x="900" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="s8n" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Nothing changes what the system masks until a&lt;br&gt;person clicks approve. Shadow and reject are the&lt;br&gt;other two outcomes." vertex="1">
+          <mxGeometry height="90" width="250" x="1270" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="refresh_learned_patterns()&lt;br&gt;→ install_learned()" vertex="1">
+          <mxGeometry height="66" width="330" x="900" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="Layer 1 pattern set&lt;br&gt;PATTERNS  +  learned specs" vertex="1">
+          <mxGeometry height="66" width="330" x="900" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="s10n" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="install_learned() swaps ONLY the learned half.&lt;br&gt;Hand-written PATTERNS are always kept, so a bad&lt;br&gt;approval can never delete a real rule." vertex="1">
+          <mxGeometry height="90" width="250" x="1270" y="1025" as="geometry" />
+        </mxCell>
+        <mxCell id="s_final" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="RESULT — the field is now caught deterministically.&lt;br&gt;source = &quot;learned&quot; · no LLM call · ~0 ms." vertex="1">
+          <mxGeometry height="60" width="330" x="900" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_1" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="s2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_2" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s_skip" value="no">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_3" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0;exitY=0.5;entryX=0.5;entryY=0;" target="s3" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_4" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="db" value="(anchor, shape, entity_type)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_5" edge="1" parent="1" source="db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_6" edge="1" parent="1" source="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s5" value="yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_7" edge="1" parent="1" source="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;" target="s7" value="not yet — keep counting">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_8" edge="1" parent="1" source="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_9" edge="1" parent="1" source="s6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s_rej" value="fails">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_10" edge="1" parent="1" source="s6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=1;" target="s7" value="passes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_11" edge="1" parent="1" source="s7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_12" edge="1" parent="1" source="s8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s9" value="APPROVED">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_13" edge="1" parent="1" source="s9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_14" edge="1" parent="1" source="s10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="s_final" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3Lea_15" edge="1" parent="1" source="s_final" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0;exitY=0.5;entryX=0.5;entryY=1;dashed=1;strokeColor=#82b366;strokeWidth=2;" target="s1" value="next prompt with this field">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="promptarmor-page-4" name="4 · File Sanitization">
+    <mxGraphModel dx="1157" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#233044;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;File Path — PDF and Image Sanitization&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="900" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t4s" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#5A6572;" value="Input format in, same format out. Fail-closed: an unreadable image is blanked, never passed through." vertex="1">
+          <mxGeometry height="22" width="1050" x="40" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="f_in" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="POST /v1/proxy/sanitize-file&lt;br&gt;streamed to a temp dir · 15 MB cap" vertex="1">
+          <mxGeometry height="70" width="300" x="60" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="f_dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontSize=12;" value="suffix ?" vertex="1">
+          <mxGeometry height="60" width="150" x="420" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="pd0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;" value="PDF  ·  pdf_processor.py" vertex="1">
+          <mxGeometry height="44" width="380" x="60" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="pd1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="PHASE 0 · document-level scrub&lt;br&gt;metadata · XMP · bookmarks · attachments ·&lt;br&gt;link targets · bake form fields + annots" vertex="1">
+          <mxGeometry height="84" width="380" x="60" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="pd2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="PHASE 1 · native text detection&lt;br&gt;PyMuPDF words + coordinates →&lt;br&gt;Presidio (batched) + regex + Ollama vision" vertex="1">
+          <mxGeometry height="84" width="380" x="60" y="412" as="geometry" />
+        </mxCell>
+        <mxCell id="pd3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="PHASE 2 · embedded image sanitization&lt;br&gt;each unique xref → ocr_processor → replace" vertex="1">
+          <mxGeometry height="70" width="380" x="60" y="518" as="geometry" />
+        </mxCell>
+        <mxCell id="pd4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="PHASE 3–4 · add + apply redactions&lt;br&gt;semantic tag drawn in place · images excluded" vertex="1">
+          <mxGeometry height="70" width="380" x="60" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="pd5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="PHASE 5 · save  ·  PHASE 6 · re-verify" vertex="1">
+          <mxGeometry height="50" width="380" x="60" y="702" as="geometry" />
+        </mxCell>
+        <mxCell id="pdn1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="A mailto: link leaks an email address that never&lt;br&gt;appears in the page text at all. Phase 0 is the only&lt;br&gt;thing that catches it." vertex="1">
+          <mxGeometry height="76" width="360" x="470" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="pdn2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Images are sanitized BEFORE text redactions are&lt;br&gt;applied — apply_redactions() can otherwise blank&lt;br&gt;image pixels that merely overlap a rectangle." vertex="1">
+          <mxGeometry height="76" width="360" x="470" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="pdn3" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="Re-open the SAVED file, re-run the detectors,&lt;br&gt;report anything that survived. Same fail-closed&lt;br&gt;spirit as Layer 5 on the text path." vertex="1">
+          <mxGeometry height="76" width="360" x="470" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="im0" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=13;" value="IMAGE  ·  ocr_processor.py" vertex="1">
+          <mxGeometry height="44" width="380" x="880" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="im1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="EXIF orientation correction" vertex="1">
+          <mxGeometry height="50" width="380" x="880" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="im2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="Tesseract OCR → words + boxes + confidence" vertex="1">
+          <mxGeometry height="50" width="380" x="880" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="im3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="custom regex · CVV shape · label-only fields ·&lt;br&gt;Ollama vision · Presidio" vertex="1">
+          <mxGeometry height="66" width="380" x="880" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="im4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="combine findings (70 % IoU dedup)&lt;br&gt;precise sources win over fuzzy" vertex="1">
+          <mxGeometry height="60" width="380" x="880" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="im5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="map to pixel boxes → paint background colour →&lt;br&gt;draw semantic tag (&amp;lt;NAME&amp;gt;, &amp;lt;CARD&amp;gt;, …)" vertex="1">
+          <mxGeometry height="66" width="380" x="880" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="im6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;" value="save in original format → re-OCR → verify" vertex="1">
+          <mxGeometry height="50" width="380" x="880" y="708" as="geometry" />
+        </mxCell>
+        <mxCell id="imn" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="OCR runs on the SAME orientation later used for&lt;br&gt;drawing, or the boxes land in the wrong place." vertex="1">
+          <mxGeometry height="60" width="380" x="880" y="782" as="geometry" />
+        </mxCell>
+        <mxCell id="f_out" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="FileResponse — sanitized_&amp;lt;name&amp;gt;, original media type&lt;br&gt;temp directory removed on completion" vertex="1">
+          <mxGeometry height="70" width="500" x="420" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="f_fail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;" value="Any failure → generic 500.&lt;br&gt;Internals are never leaked to the client." vertex="1">
+          <mxGeometry height="70" width="340" x="1000" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_1" edge="1" parent="1" source="f_in" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="f_dec" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_2" edge="1" parent="1" source="f_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0;exitY=1;entryX=0.5;entryY=0;" target="pd0" value=".pdf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_3" edge="1" parent="1" source="f_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0.5;entryY=0;" target="im0" value="image">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_4" edge="1" parent="1" source="pd0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pd1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_5" edge="1" parent="1" source="pd1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pd2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_6" edge="1" parent="1" source="pd2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pd3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_7" edge="1" parent="1" source="pd3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pd4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_8" edge="1" parent="1" source="pd4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="pd5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_9" edge="1" parent="1" source="im0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="im1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_10" edge="1" parent="1" source="im1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="im2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_11" edge="1" parent="1" source="im2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="im3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_12" edge="1" parent="1" source="im3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="im4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_13" edge="1" parent="1" source="im4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="im5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_14" edge="1" parent="1" source="im5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="im6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_15" edge="1" parent="1" source="pd3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;" target="im0" value="reuses the image sanitizer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_16" edge="1" parent="1" source="pd5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" target="f_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4Fil_17" edge="1" parent="1" source="im6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.8;entryY=0;" target="f_out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="promptarmor-page-5" name="5 · Data Model">
+    <mxGraphModel dx="631" dy="545" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#233044;" value="&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;Persistence — what is stored, and what is deliberately not&lt;/font&gt;" vertex="1">
+          <mxGeometry height="34" width="1000" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="t5s" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#5A6572;" value="Database: pll_logger (PostgreSQL). No prompt text, raw or masked, is ever written." vertex="1">
+          <mxGeometry height="22" width="1000" x="40" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="tb1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8;fontFamily=Courier New;" value="sanitization_logs&lt;br&gt;─────────────────────────────&lt;br&gt;log_id              BIGSERIAL PK&lt;br&gt;activity_title      VARCHAR(150)&lt;br&gt;input_type          PROMPT | PDF | IMAGE | DOCX&lt;br&gt;status              PROCESSING | COMPLETED | FAILED&lt;br&gt;total_detected      INT   ← trigger-maintained&lt;br&gt;total_masked        INT   ← trigger-maintained&lt;br&gt;masking_method      PLACEHOLDER | FULL_REDACTION | …&lt;br&gt;file_name           VARCHAR(255)&lt;br&gt;processing_time_ms  INT&lt;br&gt;created_at          TIMESTAMP" vertex="1">
+          <mxGeometry height="250" width="400" x="60" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tb2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8;fontFamily=Courier New;" value="masking_entries&lt;br&gt;─────────────────────────────&lt;br&gt;entry_id           BIGSERIAL PK&lt;br&gt;log_id             BIGINT FK → sanitization_logs&lt;br&gt;                   ON DELETE CASCADE&lt;br&gt;entity_type        EMAIL | PHONE | SSN | ADDRESS |&lt;br&gt;                   CREDIT_CARD | PERSON | API_KEY |&lt;br&gt;                   PASSWORD | MEDICAL_DATA | OTHER&lt;br&gt;detection_method   ~ &#39;^[A-Z_+]{1,32}$&#39;&lt;br&gt;                   REGEX · PRESIDIO · LEARNED ·&lt;br&gt;                   PRESIDIO+REGEX · LEARNED+LLM …&lt;br&gt;masking_method     PLACEHOLDER | FULL_REDACTION | …&lt;br&gt;occurrence_count   INT  &amp;gt; 0&lt;br&gt;confidence         NUMERIC(4,3)&lt;br&gt;&lt;br&gt;UNIQUE (log_id, entity_type,&lt;br&gt;        detection_method, masking_method)" vertex="1">
+          <mxGeometry height="320" width="430" x="520" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="tb3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=8;fontFamily=Courier New;" value="learned_candidates          ← NEW in v2&lt;br&gt;─────────────────────────────&lt;br&gt;candidate_id  SERIAL PK&lt;br&gt;anchor        TEXT   CHECK (anchor !~ &#39;[0-9]&#39;)&lt;br&gt;                     CHECK (length 2…40)&lt;br&gt;shape         TEXT   CHECK (length 1…200)&lt;br&gt;entity_type   TEXT&lt;br&gt;support       INT    &amp;gt; 0&lt;br&gt;status        PENDING | SHADOW |&lt;br&gt;              APPROVED | REJECTED&lt;br&gt;first_seen    TIMESTAMPTZ&lt;br&gt;last_seen     TIMESTAMPTZ  CHECK (&amp;gt;= first_seen)&lt;br&gt;&lt;br&gt;UNIQUE (anchor, shape, entity_type)&lt;br&gt;INDEX  (status, support DESC)" vertex="1">
+          <mxGeometry height="270" width="400" x="60" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="trg" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="TRIGGER  trg_update_sanitization_totals&lt;br&gt;AFTER INSERT / UPDATE / DELETE on masking_entries&lt;br&gt;&lt;br&gt;Recomputes the parent totals. repository.py therefore&lt;br&gt;NEVER writes total_detected / total_masked directly." vertex="1">
+          <mxGeometry height="110" width="430" x="520" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="upsert" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=8;verticalAlign=top;spacingTop=4;" value="WHY executemany, NOT one multi-VALUES INSERT&lt;br&gt;&lt;br&gt;ON CONFLICT cannot see rows inserted by the SAME&lt;br&gt;statement. A batch insert raises a duplicate-key error&lt;br&gt;the moment two labels map to one entity_type&lt;br&gt;(LOCATION + ADDRESS → &#39;ADDRESS&#39;). Separate statements&lt;br&gt;resolve correctly and ADD their counts." vertex="1">
+          <mxGeometry height="140" width="430" x="520" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="never" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" value="NEVER PERSISTED&lt;br&gt;&lt;br&gt;✗  the raw prompt&lt;br&gt;✗  the masked prompt&lt;br&gt;✗  any detected value&lt;br&gt;✗  the placeholder → value mapping&lt;br&gt;&lt;br&gt;The mapping lives only in a RedactionSession, in memory,&lt;br&gt;for one hour. It is a SecretMapping that refuses to&lt;br&gt;render itself in logs or tracebacks.&lt;br&gt;&lt;br&gt;Audit rows carry a salted SHA-256 audit_hash instead —&lt;br&gt;correlatable, opaque, never reversible." vertex="1">
+          <mxGeometry height="290" width="350" x="1000" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="privacy" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;fontSize=11;align=left;spacingLeft=10;verticalAlign=top;spacingTop=6;" value="TWO INDEPENDENT GUARANTEES&lt;br&gt;&lt;br&gt;1  Python — skeletonize() discards the value before&lt;br&gt;   building the record&lt;br&gt;&lt;br&gt;2  Postgres — CHECK (anchor !~ &#39;[0-9]&#39;) refuses the&lt;br&gt;   write if a value ever leaks into an anchor&lt;br&gt;&lt;br&gt;Defence in depth: a future edit to the miner cannot&lt;br&gt;silently start storing values." vertex="1">
+          <mxGeometry height="220" width="350" x="1000" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e_5Dat_1" edge="1" parent="1" source="tb1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;orthogonalLoop=1;fontSize=11;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tb2" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

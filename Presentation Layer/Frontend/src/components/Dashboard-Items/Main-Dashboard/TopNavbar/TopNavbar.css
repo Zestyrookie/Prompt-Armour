@@ -1,0 +1,302 @@
+:root{
+    --nav-bg: rgba(8, 16, 32, 0.8);
+    --nav-border: rgba(255,255,255,0.08);
+    --nav-surface: rgba(18, 32, 56, 0.9);
+    --nav-surface-hover: rgba(255,255,255,0.06);
+    --nav-text-primary: #ffffff;
+    --nav-text-muted: #93a0b3;
+    --nav-accent: #4ea1ff;
+    --nav-online: #2cff80;
+    --nav-badge: #ff4d4d;
+}
+
+.top-navbar-adm{
+    position: relative;
+    z-index: 5000;
+    margin-bottom: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 30px;
+    background: var(--nav-bg);
+    border: 1px solid var(--nav-border);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.03);
+    transition: 0.3s ease;
+}
+
+.top-navbar-adm,
+.top-navbar-adm *{
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.search-box-adm input{
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+.profile-adm img{
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/*---------------------------- Patient Info ----------------------------*/
+
+.admin-info{
+    position: relative;
+    margin-right: 140px;
+}
+
+.welcome-text-adm{
+    color: var(--nav-text-muted);
+}
+
+.admin-info h1{
+    text-align: left;
+    color: white;
+    font-size: 32px;
+    margin: 0;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.admin-name-row{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.welcome-text-adm{
+    text-align: left;
+    color: gray;
+    margin: 0;
+}
+
+.admin-role{
+    color: var(--nav-text-muted);
+}
+
+/*---------------------------- Pulse + Bell Icons ----------------------------*/
+
+.nav-actions-adm{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.help-icon-adm{
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.notification-wrapper-adm{
+    position: relative;
+    cursor: pointer;
+}
+
+.notification-dropdown-adm{
+    position: absolute;
+    top: 55px;
+    right: -20px;
+    width: 320px;
+    background: rgba(10,20,40,0.97);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 18px;
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 10px 35px rgba(0,0,0,0.35);
+    z-index: 999;
+}
+
+.notification-dropdown-adm::before{
+    background: var(--nav-surface);
+    border-top: 1px solid var(--nav-border);
+    border-left: 1px solid var(--nav-border);
+}
+
+.notification-dropdown-adm h4{
+    margin-top: 4px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.notification-item-adm{
+    color: #d9d9d9;
+    background: var(--nav-surface-hover);
+    padding: 14px;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    transition: 0.25s ease;
+}
+
+.notification-item-adm:hover{
+    background: rgba(255,255,255,0.1);
+}
+
+.notification-dropdown-adm::before{
+    content: "";
+    position: absolute;
+    top: -8px;
+    right: 20px;   /* align with bell */
+    width: 16px;
+    height: 16px;
+    background: rgba(10,20,40,0.97);
+    border-top: 1px solid rgba(255,255,255,0.2);
+    border-left: 1px solid rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+    z-index: 0;
+}
+
+.bell-icon-adm{
+    color: rgba(255,255,255,0.85);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.help-icon-adm{
+    color: rgba(255,255,255,0.85);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.bell-icon-adm,
+.help-icon-adm{
+    transition: 0.25s ease;
+}
+
+.bell-icon-adm:hover,
+.help-icon-adm:hover{
+    transform: translateY(-2px);
+    color: #4ea1ff;
+}
+
+.notification-badge-adm{
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    width: 19px;
+    height: 19px;
+    background: var(--nav-badge);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.heart-wrapper-adm{
+    position: relative;
+    cursor: pointer;
+}
+
+.health-dropdown-adm{
+    position: absolute;
+    top: 45px;
+    right: -60px;
+    width: 300px;
+    background:
+    rgba(10,20,40,0.96);
+    border:
+    1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 15px;
+    backdrop-filter: blur(18px);
+    box-shadow:
+      0 12px 35px rgba(0,0,0,0.35);
+    z-index: 999;
+}
+
+.health-dropdown-adm::before{
+    content: "";
+    position: absolute;
+    top: -8px;
+    right: 75px;
+    width: 16px;
+    height: 16px;
+    background:
+    rgba(10,20,40,0.96);
+    border-top:
+      1px solid rgba(255,255,255,0.2);
+    border-left:
+      1px solid rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+}
+
+.health-dropdown-adm h4{
+    color: white;
+    margin-bottom: 18px;
+    margin-top: 10px;
+}
+
+.health-item-adm{
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    color: white;
+    border-bottom:
+      1px solid rgba(255,255,255,0.06);
+}
+
+.health-item-adm:last-child{
+    border-bottom:none;
+}
+
+.online-status-adm{
+    color: #4ade80;
+}
+
+/*---------------------------- Profile ----------------------------*/
+
+.profile-adm{
+    position: relative;
+}
+
+.profile-adm img{
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.08);
+    box-shadow:
+
+        0 8px 20px rgba(0,0,0,0.35);
+
+    transition: 0.3s ease;
+}
+
+.profile-adm img:hover{
+    transform: scale(1.05);
+}
+
+.online-dot-adm{
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 14px;
+    height: 14px;
+    background: var(--nav-online);
+    box-shadow: 0 0 12px rgba(44,255,113,0.4);
+    border-radius: 50%;
+    border: 2px solid #081427;
+}
+
+.divider-adm{
+    width: 1px;
+    height: 42px;
+    background: var(--nav-border);
+    margin-left: 15px;
+    margin-right: 10px;
+}
+
+/*---------------------------- Done ----------------------------*/

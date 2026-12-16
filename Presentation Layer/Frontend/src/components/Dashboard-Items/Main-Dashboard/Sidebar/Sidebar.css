@@ -1,0 +1,392 @@
+/*---------------------------- Sidebar Shell ----------------------------*/
+
+.sidebar-main {
+    width: 250px;
+    min-height: 100vh;
+    flex-shrink: 0; /* don't let a flex parent compress this column */
+    background: rgba(8, 10, 22, 0.97);
+    border-right: 1px solid rgba(139, 92, 246, 0.12);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: blur(20px);
+    transition: width 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden; /* horizontal only vertical scroll lives on the menu */
+    box-sizing: border-box;
+}
+
+.sidebar-main.collapsed {
+    width: 75px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* To eradicate double click select */
+.sidebar-main,
+.sidebar-main * {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.sidebar-main img {
+    -webkit-user-drag: none;
+}
+
+/* GPU acceleration hints */
+.sidebar-main,
+.menu-item-adm,
+.sidebar-logo-img-adm {
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/*---------------------------- Sidebar Logo + Text ----------------------------*/
+
+.sidebar-logo-adm {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 4px 0 14px;
+    cursor: pointer;
+}
+
+.sidebar-main.collapsed .sidebar-logo-adm {
+    justify-content: center;
+}
+
+.sidebar-logo-img-adm {
+    width: 59px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.5));
+    will-change: transform;
+    transition: width 0.22s cubic-bezier(0.25, 0.8, 0.25, 1),
+        height 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sidebar-main.collapsed .sidebar-logo-img-adm {
+    width: 40px;
+    height: 60px;
+}
+
+.sidebar-logo-adm:hover .sidebar-logo-img-adm {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.75));
+}
+
+.sidebar-logo-text-adm {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-logo-text-adm h2 {
+    margin: 0;
+    color: white;
+    font-size: 20px;
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.sidebar-logo-text-adm p {
+    margin: 2px 0 0;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.logo-accent-adm {
+  color: #a78bfa;
+}
+
+/*---------------------------- Sidebar Divider ----------------------------*/
+
+.sidebar-divider-adm {
+    flex-shrink: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(139, 92, 246, 0.3),
+        transparent
+    );
+    margin: 4px 0 12px;
+}
+
+/*---------------------------- Sidebar Menu Items ----------------------------*/
+
+.sidebar-menu-adm {
+    flex: 1;
+    min-height: 0; /* required for overflow to work inside a flex column */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+    box-sizing: border-box;
+}
+
+.sidebar-menu-adm::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-menu-adm::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+}
+
+.menu-item-adm {
+    position: relative;
+    font-size: 15.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 32px;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-main.collapsed .menu-item-adm {
+    justify-content: center;
+    padding: 11px 14px;
+}
+
+/* Fixed-width icon column & every icon lines up on the same axis
+   regardless of each glyph's natural width, and every label starts
+   at the same x offset. This is what was causing the "misaligned" look. */
+.menu-icon-adm {
+    flex-shrink: 0;
+    width: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    color: rgba(255, 255, 255, 0.75);
+    filter: none;
+}
+
+.menu-label-adm {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.15s ease;
+}
+
+.menu-item-adm.active-adm {
+    background: linear-gradient(
+        90deg,
+        rgba(139, 92, 246, 0.25),
+        rgba(59, 130, 246, 0.12)
+    );
+    border: 1px solid rgba(139, 92, 246, 0.55);
+    color: white;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.25);
+}
+
+.menu-item-adm.active-adm .menu-icon-adm {
+    color: #60a5fa;
+    filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.7));
+}
+
+.menu-item-adm:hover {
+    background: rgba(139, 92, 246, 0.12);
+    color: white;
+    transform: translateX(3px);
+}
+
+.menu-item-adm:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+}
+
+.sidebar-main.collapsed .menu-item-adm:hover {
+    transform: none; /* don't shove a centered, collapsed row sideways */
+}
+
+.menu-badge-adm {
+    flex-shrink: 0;
+    margin-left: auto; /* pin to the trailing edge instead of hugging the label */
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    color: white;
+}
+
+.menu-badge-adm.danger {
+    background: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.45);
+}
+
+.menu-badge-adm.purple {
+    background: #7c3aed;
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.45);
+}
+
+/*---------------------------- Logout + Admin Card ----------------------------*/
+
+.sidebar-footer-adm {
+    flex-shrink: 0;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.logout-btn-adm {
+    font-size: 15.5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    padding: 11px 14px;
+    border-radius: 32px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-main.collapsed .logout-btn-adm {
+    justify-content: center;
+    padding: 11px 0;
+}
+
+.logout-btn-adm .menu-icon-adm {
+    color: inherit;
+    filter: none;
+}
+
+.logout-btn-adm:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ff6b6b;
+    transform: translateX(5px);
+}
+
+.sidebar-main.collapsed .logout-btn-adm:hover {
+    transform: none;
+}
+
+.admin-profile-card-adm {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.sidebar-main.collapsed .admin-profile-card-adm {
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.sidebar-main.collapsed .profile-info-adm,
+.sidebar-main.collapsed .profile-arrow-wrap-adm {
+    display: none;
+}
+
+.sidebar-main.collapsed .profile-image-adm {
+    width: 32px;
+    height: 32px;
+}
+
+.sidebar-main.collapsed .online-dot-adm {
+    width: 9px;
+    height: 9px;
+}
+
+.admin-profile-card-adm:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.45);
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.18);
+}
+
+.profile-image-wrapper-adm {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-image-adm {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(139, 92, 246, 0.4);
+}
+
+.online-dot-adm {
+    position: absolute;
+    right: 4px;
+    bottom: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #2cff71;
+    border: 2px solid #080a16;
+    box-shadow: 0 0 12px rgba(44, 255, 113, 0.4);
+    animation: pulse-adm 1.5s infinite;
+}
+
+.profile-info-adm {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-info-adm h4 {
+    color: white;
+    margin: 0;
+    font-size: 14.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-info-adm p {
+    margin: 3px 0 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12.5px;
+}
+
+.profile-arrow-wrap-adm {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.profile-arrow-adm {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+}
+
+@keyframes pulse-adm {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+/*---------------------------- Done ----------------------------*/
